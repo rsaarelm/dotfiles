@@ -163,10 +163,12 @@
         chromium
         gimp
         keepass
+        maim
         mpv
         neovim-qt
         scrot
         sxiv
+        xclip
         xrefresh
         zathura
 

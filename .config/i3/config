@@ -38,7 +38,10 @@ bindsym $mod+s exec rofi -show run
 
 # screenshotting
 bindsym Print exec scrot /tmp/sshot-%Y-%m-%dT%H%M%S.png
-bindsym Shift+Print exec scrot --select /tmp/sshot-%Y-%m-%dT%H%M%S.png
+# Copy rectangle from screen to clipboard
+bindsym Shift+Print exec maim -s -u | xclip -selection clipboard -t image/png -i
+# old version that saves it to a file
+#bindsym Shift+Print exec scrot --select /tmp/sshot-%Y-%m-%dT%H%M%S.png
 
 # change focus
 bindsym $mod+h focus left
