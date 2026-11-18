@@ -18,7 +18,18 @@
   nixpkgs.config.nvidia.acceptLicense = true;
   hardware = {
     # Steam games want this.
-    graphics.enable32Bit = true;
+    graphics = {
+      enable = true;
+      enable32Bit = true;
+
+      extraPackages = with pkgs; [
+        vulkan-loader
+      ];
+
+      extraPackages32 = with pkgs.pkgsi686Linux; [
+        vulkan-loader
+      ];
+    };
 
     bluetooth = {
       enable = true;
