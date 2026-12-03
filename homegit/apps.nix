@@ -12,17 +12,14 @@
       coreutils
       exfat
       inotify-tools
-      jmtpfs
       lm_sensors
       openssl
-      #openvpn
       pciutils
       pkg-config
       psmisc
       usbutils
 
       # Basic tools
-      #bat
       btop
       busybox
       caddy
