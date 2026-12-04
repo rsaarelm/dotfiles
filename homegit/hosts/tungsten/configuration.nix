@@ -16,6 +16,7 @@
   networking.networkmanager.enable = true;
 
   nixpkgs.config.nvidia.acceptLicense = true;
+
   hardware = {
     # Steam games want this.
     graphics = {
@@ -30,6 +31,9 @@
         vulkan-loader
       ];
     };
+
+    # Disable Nvidia settings because they use deprecated GTK2.
+    nvidia.nvidiaSettings = false;
 
     bluetooth = {
       enable = true;
