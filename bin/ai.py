@@ -44,7 +44,7 @@ def start_server():
     # Wait for the server to start
     for _ in range(30):
         if check_server_running():
-            print("Server started.", file=sys.stderr)
+            print(f"Server started at http://localhost:{SERVER_PORT}/.", file=sys.stderr)
             return
         time.sleep(1)
 
@@ -98,6 +98,7 @@ def main():
     parser.add_argument("command", nargs=argparse.REMAINDER, help="Command to send to the AI server or CLI.")
 
     args = parser.parse_args()
+    echo_input = False
 
     if args.start_server:
         start_server()
@@ -123,13 +124,14 @@ def main():
 
     # If there was no command provided from CLI, read it from stdin.
     if not full_command:
+        # Stdin mode is chat-like, echo back the input as well, you can accumulate stuff.
+        echo_input = True
         full_command = sys.stdin.read().strip()
 
+    output = None
     if check_server_running():
         try:
-            print("Sending command to server...", file=sys.stderr)
             output = send_to_server(full_command)
-            print(output)
         except RuntimeError as e:
             print(e, file=sys.stderr)
             sys.exit(1)
@@ -137,10 +139,14 @@ def main():
         print("Warning: Server is not running. Running one-shot CLI command. This can be slow.", file=sys.stderr)
         try:
             output = send_to_cli(full_command)
-            print(output)
         except RuntimeError as e:
             print(e, file=sys.stderr)
             sys.exit(1)
+
+    # Paste the input
+    if echo_input:
+        print(full_command)
+    print(output)
 
 if __name__ == "__main__":
     main()
