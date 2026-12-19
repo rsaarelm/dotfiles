@@ -43,6 +43,7 @@
       #jujutsu
       just
       links2
+      llama-cpp
       lynx
       moreutils
       mosh
